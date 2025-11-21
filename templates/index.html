@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stylesheets/style.css') }}">
+  <script defer src="{{ url_for('static', filename='scripts/app.js') }}"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Calculator</h1>
+    <form class="calc-form" method="post" action="/calc">
+      <input type="text" name="a" placeholder="First number" required />
+      <select name="op" required>
+        <option value="add">+</option>
+        <option value="subtract">−</option>
+        <option value="multiply">×</option>
+        <option value="divide">÷</option>
+      </select>
+      <input type="text" name="b" placeholder="Second number" required />
+      <button type="submit">Compute</button>
+    </form>
+
+    {% if error %}
+      <div class="message error">Error: {{ error }}</div>
+    {% endif %}
+    {% if result is not none %}
+      <div class="message success">Result: {{ result }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>
